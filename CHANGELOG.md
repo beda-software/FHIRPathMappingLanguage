@@ -1,3 +1,9 @@
+## 1.1.0
+
+- Require fhirpathpy 3.0.1+, `FPOptions` is now fhirpathpy's `Options`
+- Drop Python 3.9 support
+- Declare `typing-extensions` as a runtime dependency
+
 ## 1.0.0
 
 - Accept an `evaluate` function in `resolve_template` instead of `fp_options`, so that the caller owns

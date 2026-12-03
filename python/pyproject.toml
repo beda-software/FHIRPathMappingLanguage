@@ -8,10 +8,10 @@ maintainers = [
     { name = "Ilya Beda", email = "ilya@beda.software" },
 ]
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["fhir", "fhirpath"]
 dynamic = ["classifiers"]
-dependencies = ["fhirpathpy (>=2.0.0,<3.0.0)"]
+dependencies = ["fhirpathpy (>=3.0.1,<4.0.0)", "typing-extensions (>=4.0.0)"]
 
 [project.urls]
 homepage = "https://github.com/beda-software/FHIRPathMappingLanguage/tree/main/python"
@@ -28,7 +28,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -38,7 +37,7 @@ classifiers = [
 readme = ["README.md"]
 
 [tool.poetry.dependencies]
-python = ">=3.9,<4.0"
+python = ">=3.10,<4.0"
 
 [tool.poetry.group.dev.dependencies]
 ruff = "^0.9.7"

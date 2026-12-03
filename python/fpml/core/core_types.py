@@ -11,13 +11,6 @@ Context = dict[str, Any]
 Path = list[Union[str, int]]
 
 
-class Model(TypedDict):
-    choiceTypePaths: dict[str, list[str]]
-    pathsDefinedElsewhere: dict[str, str]
-    type2Parent: dict[str, str]
-    path2Type: dict[str, str]
-
-
 class UserFnDefinition(TypedDict):
     fn: Callable
     arity: dict[int, list[str]]

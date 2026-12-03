@@ -222,22 +222,22 @@ test = ["pytest (>=6)"]
 
 [[package]]
 name = "fhirpathpy"
-version = "2.0.0"
+version = "3.0.1"
 description = "FHIRPath implementation in Python"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "fhirpathpy-2.0.0-py3-none-any.whl", hash = "sha256:0f73ec9a09111ef1a79440786a9e5ee3ebbd31f3da80d26d87b82250279d5c58"},
-    {file = "fhirpathpy-2.0.0.tar.gz", hash = "sha256:52bf689262a8bccfdc26175e11bb9fda51495845487623a4470fc6f0c8f4cffc"},
+    {file = "fhirpathpy-3.0.1-py3-none-any.whl", hash = "sha256:52f7042c27a467b828c927fd438a513d96e553ad3e7bc4eea5ca81396bdc74a7"},
+    {file = "fhirpathpy-3.0.1.tar.gz", hash = "sha256:a1063d6072566cc23d4baa613cb469de8d61afb15aa5b44d86f5c90125fcac35"},
 ]
 
 [package.dependencies]
 antlr4-python3-runtime = ">=4.10,<5.0"
-python-dateutil = ">=2.8,<3.0"
+python-dateutil = ">=2.8,<5"
 
 [package.extras]
-test = ["pytest (==7.1.1)", "pyyaml (==5.4)"]
+test = ["pydantic (==2.13.1)", "pytest (==7.1.1)", "pyyaml (==5.4)"]
 
 [[package]]
 name = "h11"
@@ -982,7 +982,7 @@ version = "4.12.2"
 description = "Backported and Experimental Type Hints for Python 3.8+"
 optional = false
 python-versions = ">=3.8"
-groups = ["dev"]
+groups = ["main", "dev"]
 files = [
     {file = "typing_extensions-4.12.2-py3-none-any.whl", hash = "sha256:04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d"},
     {file = "typing_extensions-4.12.2.tar.gz", hash = "sha256:1a7ead55c7e559dd4dee8856e3a88b41225abfe1ce8df57b7c13915fe121ffb8"},
@@ -990,5 +990,5 @@ files = [
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.9,<4.0"
-content-hash = "b9f2834221d1c636a529dd01d2211ac23104e257503cf04f3dc4e2793d8064fe"
+python-versions = ">=3.10,<4.0"
+content-hash = "09e64d8a07ce29db7b848fd41834b87bd452d4a4c3f2b3b663afd59d0d9c137f"
