@@ -1,4 +1,4 @@
-## 1.1.0
+## 2.0.0
 
 - Require fhirpathpy 3.0.1+, `FPOptions` is now fhirpathpy's `Options`
 - Drop Python 3.9 support
