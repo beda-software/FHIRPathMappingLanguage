@@ -1,17 +1,10 @@
-from typing import Any, Optional, TypedDict
+from typing import Any, Optional
 
-from fhirpathpy import evaluate as fhirpath_evaluate  # type: ignore
-from typing_extensions import NotRequired
+from fhirpathpy import Model
+from fhirpathpy import Options as FPOptions
+from fhirpathpy import evaluate as fhirpath_evaluate
 
-from .core_types import Context, Evaluate, Model, Resource, UserInvocationTable
-
-
-class FPOptions(TypedDict):
-    """Options passed to fhirpathpy, see
-    https://github.com/beda-software/fhirpath-py?tab=readme-ov-file#user-defined-functions
-    """
-
-    userInvocationTable: NotRequired[UserInvocationTable]
+from .core_types import Context, Evaluate, Resource
 
 
 def make_evaluator(model: Optional[Model] = None, options: Optional[FPOptions] = None) -> Evaluate:
