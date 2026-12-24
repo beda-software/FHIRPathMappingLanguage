@@ -18,7 +18,7 @@ It knows nothing of files, YAML, Questionnaires, settings or output. The linters
 
 ## Setup
 
-It uses the FHIRPath functions of `@aehrc/sdc-questionnaire-lint`, which no release has yet. Until one does, build the package from a checkout that has its `./fhirpath` entry, and put it in `.core/core.tgz` before `npm install`:
+It uses `checkFhirPath` from `@aehrc/sdc-questionnaire-lint/fhirpath`, which no release has yet. Until one does, build the package from a checkout that has `checkFhirPath`, and put it in `.core/core.tgz` before `npm install`:
 
 ```sh
 npm pack --workspace @aehrc/sdc-questionnaire-lint --pack-destination <here>/.core

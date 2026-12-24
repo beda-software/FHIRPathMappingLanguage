@@ -27,7 +27,7 @@ describe('rules', () => {
         ]);
     });
 
-    test('parse-error marks the expression and hides the other rules', () => {
+    test('parse-error marks where the parser stopped and hides the other rules', () => {
         // Core marks where the parser stopped: here an empty range at the end.
         expect(marks({ id: '{{ %nope.where( }}' })).toEqual(['parse-error: ']);
     });
