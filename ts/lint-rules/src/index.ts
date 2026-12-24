@@ -1,7 +1,6 @@
 import {
+    analyzeFhirPath,
     checkExpression,
-    findFhirPathSyntaxProblem,
-    findVariableReferences,
     resourceTypes,
     type InferredType,
 } from '@aehrc/sdc-questionnaire-lint/fhirpath';
@@ -86,13 +85,14 @@ export function lintMapping(body: unknown, formNames?: FormNames): MappingFindin
                 range: { startOffset: offset + start, endOffset: offset + end },
             });
 
-        const problem = findFhirPathSyntaxProblem(expression);
-        if (problem !== undefined) {
-            const reason = problem.parserMessage === undefined ? '' : `: ${problem.parserMessage}`;
+        const analysis = analyzeFhirPath(expression);
+        if (!analysis.parses) {
+            const { parserMessage } = analysis.syntaxProblem;
+            const reason = parserMessage === undefined ? '' : `: ${parserMessage}`;
             report('parse-error', `not valid FHIRPath${reason}`, 0, expression.length);
             return unknown;
         }
-        for (const reference of findVariableReferences(expression) ?? []) {
+        for (const reference of analysis.variables) {
             const { name, complete, startOffset, endOffset } = reference;
             // After defineVariable() with a computed name, any name can be defined.
             if (formNames === undefined || !complete || Object.hasOwn(scope.names, name)) continue;
