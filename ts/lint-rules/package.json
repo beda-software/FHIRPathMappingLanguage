@@ -1,0 +1,24 @@
+{
+    "name": "fpml-lint-rules",
+    "version": "0.0.0",
+    "description": "Finds mistakes in the FHIRPath of an FPML mapping, without running it",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "exports": "./src/index.ts",
+    "engines": {
+        "node": ">=22.12"
+    },
+    "scripts": {
+        "typecheck": "tsc",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@aehrc/sdc-questionnaire-lint": "file:./.core/core.tgz"
+    },
+    "devDependencies": {
+        "@types/node": "22.20.4",
+        "typescript": "6.0.3",
+        "vitest": "5.0.3"
+    }
+}
