@@ -28,7 +28,8 @@ describe('rules', () => {
     });
 
     test('parse-error marks the expression and hides the other rules', () => {
-        expect(marks({ id: '{{ %nope.where( }}' })).toEqual(['parse-error: %nope.where(']);
+        // Core marks where the parser stopped: here an empty range at the end.
+        expect(marks({ id: '{{ %nope.where( }}' })).toEqual(['parse-error: ']);
     });
 
     test('undefined-variable accepts what the runtime and the form define', () => {
@@ -55,7 +56,7 @@ describe('rules', () => {
     });
 
     test('a launchContext type FHIR does not have is unknown', () => {
-        expect(resourceType(['Patint'])).toEqual({ kind: 'unknown' });
+        expect(marks({ a: '{{ %P.idd }}' }, { P: resourceType(['Patint']) })).toEqual([]);
         expect(resourceType([])).toEqual({ kind: 'unknown' });
     });
 });

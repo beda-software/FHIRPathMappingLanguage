@@ -1,9 +1,4 @@
-import {
-    analyzeFhirPath,
-    checkExpression,
-    resourceTypes,
-    type InferredType,
-} from '@aehrc/sdc-questionnaire-lint/fhirpath';
+import { checkFhirPath, type InferredType } from '@aehrc/sdc-questionnaire-lint/fhirpath';
 
 export type { InferredType };
 
@@ -49,6 +44,13 @@ const runtimeNames: FormNames = {
     ucum: unknown,
 };
 
+// What a mistake does when the mapping runs, after core's fact.
+const consequences: Record<RuleId, string> = {
+    'parse-error': '',
+    'undefined-variable': ', so the mapping fails when it is evaluated',
+    'unknown-element': ', so it returns nothing',
+};
+
 // The server's own patterns (ts/server/src/core/extract.ts).
 const patterns = {
     array: /{\[\s*([\s\S]+?)\s*\]}/d,
@@ -60,12 +62,9 @@ const patterns = {
     if: /{%\s*if\s+(.+?)\s*%}/d,
 };
 
-/** The type of a launchContext name, from the codes the form gives it. */
+/** The type of a launchContext name, from the codes the form gives it. Core reads a code that is not a type as unknown. */
 export function resourceType(codes: readonly string[]): InferredType {
-    const types = resourceTypes(release);
-    return codes.length > 0 && codes.every((code) => types.has(code))
-        ? { kind: 'known', possibleTypes: codes }
-        : unknown;
+    return codes.length > 0 ? { kind: 'known', possibleTypes: codes } : unknown;
 }
 
 /**
@@ -85,30 +84,20 @@ export function lintMapping(body: unknown, formNames?: FormNames): MappingFindin
                 range: { startOffset: offset + start, endOffset: offset + end },
             });
 
-        const analysis = analyzeFhirPath(expression);
-        if (!analysis.parses) {
-            const { parserMessage } = analysis.syntaxProblem;
-            const reason = parserMessage === undefined ? '' : `: ${parserMessage}`;
-            report('parse-error', `not valid FHIRPath${reason}`, 0, expression.length);
-            return unknown;
-        }
-        for (const reference of analysis.variables) {
-            const { name, complete, startOffset, endOffset } = reference;
-            // After defineVariable() with a computed name, any name can be defined.
-            if (formNames === undefined || !complete || Object.hasOwn(scope.names, name)) continue;
-            const message = `%${name} is not defined here, so the mapping fails when it is evaluated`;
-            report('undefined-variable', message, startOffset, endOffset);
-        }
-        const result = checkExpression(expression, {
+        const result = checkFhirPath(expression, {
             release,
             inputType: scope.input,
-            variableTypes: scope.names,
+            availableVariables: scope.names,
         });
-        for (const { name, inputTypes, startOffset, endOffset } of result?.missingElements ?? []) {
-            const message = `${name} is not an element of ${inputTypes.join(' or ')}, so it returns nothing`;
-            report('unknown-element', message, startOffset, endOffset);
+        for (const problem of result.problems) {
+            const { kind, message, startOffset, endOffset } = problem;
+            if (kind === 'unknown-function') continue;
+            // Without the form, the names it supplies are not known.
+            if (kind === 'undefined-variable' && formNames === undefined) continue;
+            // Core's message ends with one full stop, and states no consequence.
+            report(kind, message.slice(0, -1) + consequences[kind], startOffset, endOffset);
         }
-        return result?.resultType ?? unknown;
+        return result.resultType;
     }
 
     /** Checks the group of a match, in the string or key it was matched in. */
